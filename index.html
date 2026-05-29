@@ -1,0 +1,681 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>⚔️ Duelo da História ⚔️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    overflow:hidden;
+    background:#0f172a;
+    color:white;
+}
+
+/* FUNDO ANIMADO */
+
+body::before{
+    content:"";
+    position:absolute;
+    width:200%;
+    height:200%;
+    background:
+    radial-gradient(circle,#ffffff11 2px,transparent 2px);
+    background-size:40px 40px;
+    animation:moveBg 20s linear infinite;
+    z-index:-1;
+}
+
+@keyframes moveBg{
+    from{
+        transform:translate(0,0);
+    }
+    to{
+        transform:translate(-200px,-200px);
+    }
+}
+
+/* MENU */
+
+#menu{
+    width:100vw;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+}
+
+.menuBox{
+    width:450px;
+    padding:40px;
+    border-radius:30px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(15px);
+    border:1px solid rgba(255,255,255,0.1);
+    text-align:center;
+    box-shadow:0 0 40px rgba(0,0,0,0.5);
+}
+
+.menuBox h1{
+    font-size:3rem;
+    margin-bottom:20px;
+    color:#FFD700;
+    text-shadow:0 0 20px #FFD70088;
+}
+
+.menuBox p{
+    margin-bottom:25px;
+    color:#ddd;
+}
+
+.menuBox input{
+    width:100%;
+    height:65px;
+    border:none;
+    outline:none;
+    margin-bottom:15px;
+    border-radius:18px;
+    padding:15px;
+    font-size:1rem;
+    background:#ffffff15;
+    color:white;
+}
+
+.menuBox input::placeholder{
+    color:#ddd;
+}
+
+.menuBox button{
+    width:100%;
+    height:70px;
+    border:none;
+    border-radius:18px;
+    background:linear-gradient(135deg,#22c55e,#16a34a);
+    color:white;
+    font-size:1.3rem;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.menuBox button:hover{
+    transform:scale(1.03);
+}
+
+/* JOGO */
+
+#game{
+    display:none;
+    width:100vw;
+    height:100vh;
+}
+
+.playerSide{
+    width:50%;
+    height:100%;
+    padding:20px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.left{
+    background:linear-gradient(180deg,#1d4ed8,#1e3a8a);
+}
+
+.right{
+    background:linear-gradient(180deg,#dc2626,#7f1d1d);
+}
+
+.playerSide h2{
+    font-size:2.2rem;
+    margin-top:10px;
+}
+
+.info{
+    width:100%;
+    display:flex;
+    justify-content:space-around;
+    font-size:2rem;
+    margin-top:10px;
+}
+
+.question{
+    width:90%;
+    min-height:180px;
+    border-radius:30px;
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(10px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:25px;
+    font-size:2rem;
+    font-weight:600;
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+
+.answers{
+    width:100%;
+    display:grid;
+    gap:15px;
+    margin-bottom:20px;
+}
+
+.answers button{
+    height:85px;
+    border:none;
+    border-radius:25px;
+    font-size:1.2rem;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.2s;
+    box-shadow:0 5px 20px rgba(0,0,0,0.2);
+}
+
+.answers button:hover{
+    transform:translateY(-3px);
+}
+
+.answers button:active{
+    transform:scale(0.96);
+}
+
+.answers button:nth-child(1){
+    background:linear-gradient(135deg,#3b82f6,#2563eb);
+}
+
+.answers button:nth-child(2){
+    background:linear-gradient(135deg,#a855f7,#7e22ce);
+}
+
+.answers button:nth-child(3){
+    background:linear-gradient(135deg,#f59e0b,#d97706);
+}
+
+.answers button:nth-child(4){
+    background:linear-gradient(135deg,#14b8a6,#0f766e);
+}
+
+/* FINAL */
+
+#endScreen{
+    display:none;
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,0.95);
+    justify-content:center;
+    align-items:center;
+}
+
+.endBox{
+    width:550px;
+    padding:50px;
+    border-radius:35px;
+    background:#111827;
+    text-align:center;
+    box-shadow:0 0 50px rgba(0,0,0,0.6);
+    border:1px solid rgba(255,255,255,0.08);
+}
+
+#winnerText{
+    font-size:3rem;
+    margin-bottom:40px;
+    color:#FFD700;
+    text-shadow:0 0 20px #FFD70055;
+}
+
+.endButtons{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.endButtons button{
+    height:75px;
+    border:none;
+    border-radius:20px;
+    font-size:1.2rem;
+    font-weight:bold;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.endButtons button:hover{
+    transform:scale(1.03);
+}
+
+.endButtons button:first-child{
+    background:linear-gradient(135deg,#22c55e,#15803d);
+}
+
+.endButtons button:last-child{
+    background:linear-gradient(135deg,#ef4444,#991b1b);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- MENU -->
+<section id="menu">
+
+<div class="menuBox">
+
+<h1>⚔️ DUELO DA HISTÓRIA ⚔️</h1>
+
+<p>Digite os nomes dos jogadores</p>
+
+<input type="text" id="nome1" placeholder="Jogador 1">
+<input type="text" id="nome2" placeholder="Jogador 2">
+
+<button id="startBtn">
+▶ COMEÇAR JOGO
+</button>
+
+</div>
+
+</section>
+
+<!-- JOGO -->
+<section id="game">
+
+<!-- PLAYER 1 -->
+<div class="playerSide left">
+
+<h2 id="player1Name">Jogador 1</h2>
+
+<div class="info">
+<span>⭐ <span id="score1">0</span></span>
+<span>⏳ <span id="timer1">10</span></span>
+</div>
+
+<div class="question" id="question1"></div>
+
+<div class="answers">
+
+<button onclick="responder(1,0)" id="p1a"></button>
+<button onclick="responder(1,1)" id="p1b"></button>
+<button onclick="responder(1,2)" id="p1c"></button>
+<button onclick="responder(1,3)" id="p1d"></button>
+
+</div>
+
+</div>
+
+<!-- PLAYER 2 -->
+<div class="playerSide right">
+
+<h2 id="player2Name">Jogador 2</h2>
+
+<div class="info">
+<span>⭐ <span id="score2">0</span></span>
+<span>⏳ <span id="timer2">10</span></span>
+</div>
+
+<div class="question" id="question2"></div>
+
+<div class="answers">
+
+<button onclick="responder(2,0)" id="p2a"></button>
+<button onclick="responder(2,1)" id="p2b"></button>
+<button onclick="responder(2,2)" id="p2c"></button>
+<button onclick="responder(2,3)" id="p2d"></button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- TELA FINAL -->
+<section id="endScreen">
+
+<div class="endBox">
+
+<h1 id="winnerText"></h1>
+
+<div class="endButtons">
+
+<button onclick="reiniciar()">
+🔄 RECOMEÇAR
+</button>
+
+<button onclick="sair()">
+❌ SAIR
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<script>
+
+const perguntas = [
+
+{
+pergunta:"Quem descobriu o Brasil?",
+opcoes:[
+"Pedro Álvares Cabral",
+"Tiradentes",
+"Getúlio Vargas",
+"Dom Pedro I"
+],
+correta:0
+},
+
+{
+pergunta:"Qual civilização construiu as pirâmides?",
+opcoes:[
+"Romanos",
+"Maias",
+"Egípcios",
+"Gregos"
+],
+correta:2
+},
+
+{
+pergunta:"Em que ano foi a Independência do Brasil?",
+opcoes:[
+"1500",
+"1822",
+"1889",
+"1964"
+],
+correta:1
+},
+
+{
+pergunta:"Qual guerra ocorreu entre 1939 e 1945?",
+opcoes:[
+"Guerra Fria",
+"Primeira Guerra",
+"Guerra do Paraguai",
+"Segunda Guerra Mundial"
+],
+correta:3
+},
+
+{
+pergunta:"Quem foi o primeiro presidente do Brasil?",
+opcoes:[
+"Getúlio Vargas",
+"Deodoro da Fonseca",
+"Dom Pedro II",
+"Juscelino Kubitschek"
+],
+correta:1
+},
+
+{
+pergunta:"Quem assinou a Lei Áurea?",
+opcoes:[
+"Princesa Isabel",
+"Dom Pedro I",
+"Tiradentes",
+"Getúlio Vargas"
+],
+correta:0
+},
+
+{
+pergunta:"Qual império era governado por Júlio César?",
+opcoes:[
+"Egípcio",
+"Romano",
+"Persa",
+"Grego"
+],
+correta:1
+},
+
+{
+pergunta:"Qual muro dividia Berlim?",
+opcoes:[
+"Muro da China",
+"Muro Vermelho",
+"Muro de Berlim",
+"Muro Romano"
+],
+correta:2
+},
+
+{
+pergunta:"Quem foi Napoleão Bonaparte?",
+opcoes:[
+"Imperador francês",
+"Rei inglês",
+"Presidente americano",
+"Faraó egípcio"
+],
+correta:0
+},
+
+{
+pergunta:"Qual país criou os Jogos Olímpicos?",
+opcoes:[
+"Itália",
+"França",
+"Grécia",
+"Alemanha"
+],
+correta:2
+}
+
+];
+
+let indice = 0;
+let pontos1 = 0;
+let pontos2 = 0;
+
+let tempo = 10;
+let intervalo;
+
+document
+.getElementById("startBtn")
+.addEventListener("click", iniciarJogo);
+
+function iniciarJogo(){
+
+const nome1 =
+document.getElementById("nome1").value || "Jogador 1";
+
+const nome2 =
+document.getElementById("nome2").value || "Jogador 2";
+
+document.getElementById("player1Name").innerHTML = nome1;
+document.getElementById("player2Name").innerHTML = nome2;
+
+document.getElementById("menu").style.display = "none";
+document.getElementById("game").style.display = "flex";
+
+carregarPergunta();
+
+}
+
+function carregarPergunta(){
+
+if(indice >= perguntas.length){
+
+finalizar();
+return;
+
+}
+
+const pergunta = perguntas[indice];
+
+document.getElementById("question1").innerHTML =
+pergunta.pergunta;
+
+document.getElementById("question2").innerHTML =
+pergunta.pergunta;
+
+const botoes1 =
+["p1a","p1b","p1c","p1d"];
+
+const botoes2 =
+["p2a","p2b","p2c","p2d"];
+
+for(let i = 0; i < 4; i++){
+
+document.getElementById(botoes1[i]).innerHTML =
+pergunta.opcoes[i];
+
+document.getElementById(botoes2[i]).innerHTML =
+pergunta.opcoes[i];
+
+}
+
+iniciarTempo();
+
+}
+
+function iniciarTempo(){
+
+tempo = 10;
+
+document.getElementById("timer1").innerHTML = tempo;
+document.getElementById("timer2").innerHTML = tempo;
+
+clearInterval(intervalo);
+
+intervalo = setInterval(()=>{
+
+tempo--;
+
+document.getElementById("timer1").innerHTML = tempo;
+document.getElementById("timer2").innerHTML = tempo;
+
+if(tempo <= 0){
+
+clearInterval(intervalo);
+
+proximaPergunta();
+
+}
+
+},1000);
+
+}
+
+function responder(jogador,resposta){
+
+const correta = perguntas[indice].correta;
+
+if(resposta === correta){
+
+clearInterval(intervalo);
+
+if(jogador === 1){
+
+pontos1++;
+
+document.getElementById("score1").innerHTML =
+pontos1;
+
+}
+
+if(jogador === 2){
+
+pontos2++;
+
+document.getElementById("score2").innerHTML =
+pontos2;
+
+}
+
+setTimeout(()=>{
+
+proximaPergunta();
+
+},500);
+
+}
+
+}
+
+function proximaPergunta(){
+
+indice++;
+
+carregarPergunta();
+
+}
+
+function finalizar(){
+
+clearInterval(intervalo);
+
+document.getElementById("game").style.display =
+"none";
+
+document.getElementById("endScreen").style.display =
+"flex";
+
+const nome1 =
+document.getElementById("player1Name").innerHTML;
+
+const nome2 =
+document.getElementById("player2Name").innerHTML;
+
+let texto = "";
+
+if(pontos1 > pontos2){
+
+texto = "🏆 " + nome1 + " venceu!";
+
+}
+else if(pontos2 > pontos1){
+
+texto = "🏆 " + nome2 + " venceu!";
+
+}
+else{
+
+texto = "🤝 EMPATE!";
+
+}
+
+document.getElementById("winnerText").innerHTML =
+texto;
+
+}
+
+function reiniciar(){
+
+location.reload();
+
+}
+
+function sair(){
+
+window.close();
+
+}
+
+</script>
+
+</body>
+</html>
+```
